@@ -1,0 +1,5 @@
+offer_name,payment_method,incremental_orders,partner_funded_share,platform_burn,cost_per_incremental_order,incremental_contribution
+UPI Offer A,UPI,60.000000000000,80.00,240,4.00,1560.00
+UPI Offer B,UPI,45.000000000000,75.00,500,11.11,850.00
+Bank Offer A,Bank Card,30.000000000000,50.00,1350,45.00,-450.00
+Bank Offer B,Bank Card,5.000000000000,25.00,1800,360.00,-1650.00

@@ -1,0 +1,4 @@
+partner_name,partner_channel,incremental_new_orders,incremental_reactivation_orders,total_incremental_orders,overall_cpio,recommended_action
+Partner A,UPI Referral,60.000000000000,60.000000000000,120.000000000000,14.17,Prioritize scaling
+Partner B,Rewards Platform,40.000000000000,35.000000000000,75.000000000000,29.47,Optimize partnership
+Partner C,Non-UPI Affiliate,15.000000000000,5.000000000000,20.000000000000,100.00,Pause and renegotiate

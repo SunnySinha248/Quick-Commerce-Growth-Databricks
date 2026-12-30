@@ -1,0 +1,4060 @@
+{
+  "datasets": [
+    {
+      "name": "rsx_cohorts",
+      "displayName": "RsX Cohort Performance",
+      "config": {
+        "source": "workspace.quick_commerce_gold.cohort_performance",
+        "measures": [
+          {
+            "name": "total_users",
+            "expr": "SUM(total_users)"
+          },
+          {
+            "name": "total_orders",
+            "expr": "SUM(total_orders)"
+          },
+          {
+            "name": "conversion_rate",
+            "expr": "AVG(conversion_rate)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "RsX brand funding charter - conversion by customer cohort and experiment group",
+        "dimensions": [
+          {
+            "name": "customer_cohort",
+            "expr": "customer_cohort"
+          },
+          {
+            "name": "experiment_group",
+            "expr": "experiment_group"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rsx_exec_summary",
+      "displayName": "RsX Executive Summary",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.quick_commerce_gold.executive_summary",
+        "comment": "RsX brand funding charter - overall experiment KPIs (single-row summary)",
+        "measures": [
+          {
+            "name": "total_user_allocations",
+            "expr": "SUM(total_user_allocations)"
+          },
+          {
+            "name": "total_incremental_orders",
+            "expr": "SUM(total_incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "overall_brand_funded_share",
+            "expr": "SUM(overall_brand_funded_share)"
+          },
+          {
+            "name": "overall_cpio",
+            "expr": "SUM(overall_cpio)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "total_platform_burn",
+            "expr": "SUM(total_platform_burn)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_incremental_contribution",
+            "expr": "SUM(total_incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "partner_exec",
+      "displayName": "Partner Executive Summary",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.quick_commerce_gold.partner_executive_summary",
+        "comment": "Strategic partnerships charter - overall KPIs (single-row summary)",
+        "measures": [
+          {
+            "name": "total_partners",
+            "expr": "SUM(total_partners)"
+          },
+          {
+            "name": "total_user_allocations",
+            "expr": "SUM(total_user_allocations)"
+          },
+          {
+            "name": "incremental_new_orders",
+            "expr": "SUM(incremental_new_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "incremental_reactivation_orders",
+            "expr": "SUM(incremental_reactivation_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "total_incremental_orders",
+            "expr": "SUM(total_incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "total_partner_cost",
+            "expr": "SUM(total_partner_cost)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "overall_cpio",
+            "expr": "AVG(overall_cpio)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rsx_campaign_kpis",
+      "displayName": "RsX Campaign KPIs",
+      "config": {
+        "source": "workspace.quick_commerce_gold.campaign_kpis",
+        "measures": [
+          {
+            "name": "incremental_orders",
+            "expr": "SUM(incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "total_brand_funding",
+            "expr": "SUM(total_brand_funding)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "platform_burn",
+            "expr": "SUM(platform_burn)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "incremental_contribution",
+            "expr": "SUM(incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "weighted_cpio",
+            "expr": "SUM(cost_per_incremental_order * incremental_orders) / SUM(incremental_orders)",
+            "comment": "Incremental-order-weighted cost per incremental order",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "weighted_brand_funded_share",
+            "expr": "SUM(total_brand_funding) / (SUM(total_brand_funding) + SUM(platform_burn))",
+            "comment": "Funding-weighted brand share of total discount funding"
+          }
+        ],
+        "version": "1.1",
+        "comment": "RsX brand funding charter - per-campaign experiment KPIs",
+        "dimensions": [
+          {
+            "name": "campaign_id",
+            "expr": "campaign_id"
+          },
+          {
+            "name": "sku_id",
+            "expr": "sku_id"
+          },
+          {
+            "name": "product",
+            "expr": "product"
+          },
+          {
+            "name": "category",
+            "expr": "category"
+          },
+          {
+            "name": "brand",
+            "expr": "brand"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rsx_funding_thresholds",
+      "displayName": "RsX Funding Thresholds",
+      "config": {
+        "source": "workspace.quick_commerce_gold.funding_thresholds",
+        "measures": [
+          {
+            "name": "incremental_orders",
+            "expr": "SUM(incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "contribution_per_order",
+            "expr": "AVG(contribution_per_order)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR"
+            }
+          },
+          {
+            "name": "discount_per_order",
+            "expr": "AVG(discount_per_order)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR"
+            }
+          },
+          {
+            "name": "current_funding_share",
+            "expr": "AVG(current_funding_share)"
+          },
+          {
+            "name": "break_even_funding_share",
+            "expr": "AVG(break_even_funding_share)"
+          },
+          {
+            "name": "incremental_contribution",
+            "expr": "SUM(incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "RsX brand funding charter - current vs break-even funding share by product",
+        "dimensions": [
+          {
+            "name": "product",
+            "expr": "product"
+          },
+          {
+            "name": "brand",
+            "expr": "brand"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partner_kpis",
+      "displayName": "Partner Cohort KPIs",
+      "config": {
+        "source": "workspace.quick_commerce_gold.partner_kpis",
+        "measures": [
+          {
+            "name": "incremental_orders",
+            "expr": "SUM(incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "total_partner_cost",
+            "expr": "SUM(total_partner_cost)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "weighted_cpio",
+            "expr": "SUM(total_partner_cost) / SUM(incremental_orders)",
+            "comment": "Incremental-order-weighted cost per incremental order",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "conversion_uplift_pp",
+            "expr": "AVG(conversion_uplift_pp)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "Strategic partnerships charter - per-partner cohort experiment KPIs",
+        "dimensions": [
+          {
+            "name": "partner_id",
+            "expr": "partner_id"
+          },
+          {
+            "name": "partner_name",
+            "expr": "partner_name"
+          },
+          {
+            "name": "partner_channel",
+            "expr": "partner_channel"
+          },
+          {
+            "name": "customer_cohort",
+            "expr": "customer_cohort"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partner_summary",
+      "displayName": "Partner Summary",
+      "config": {
+        "source": "workspace.quick_commerce_gold.partner_summary",
+        "measures": [
+          {
+            "name": "total_user_allocations",
+            "expr": "SUM(total_user_allocations)"
+          },
+          {
+            "name": "total_incremental_orders",
+            "expr": "SUM(total_incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "incremental_new_orders",
+            "expr": "SUM(incremental_new_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "incremental_reactivation_orders",
+            "expr": "SUM(incremental_reactivation_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "total_partner_cost",
+            "expr": "SUM(total_partner_cost)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "overall_cpio",
+            "expr": "AVG(overall_cpio)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Strategic partnerships charter - per-partner KPIs and recommended actions",
+        "dimensions": [
+          {
+            "name": "partner_id",
+            "expr": "partner_id"
+          },
+          {
+            "name": "partner_name",
+            "expr": "partner_name"
+          },
+          {
+            "name": "partner_channel",
+            "expr": "partner_channel"
+          },
+          {
+            "name": "efficiency_rank",
+            "expr": "efficiency_rank"
+          },
+          {
+            "name": "recommended_action",
+            "expr": "recommended_action"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rsx_funding_scenarios",
+      "displayName": "RsX Funding Scenarios",
+      "config": {
+        "source": "workspace.quick_commerce_gold.funding_scenarios",
+        "measures": [
+          {
+            "name": "scenario_incremental_contribution",
+            "expr": "SUM(scenario_incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "scenario_platform_burn",
+            "expr": "SUM(scenario_platform_burn)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "break_even_contribution",
+            "expr": "SUM(CAST(0 AS DECIMAL(35,2)))",
+            "comment": "Break-even contribution line (zero incremental contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Brand funding share scenarios - contribution sensitivity by funding share",
+        "dimensions": [
+          {
+            "name": "product",
+            "expr": "product"
+          },
+          {
+            "name": "scenario_funding_share",
+            "expr": "scenario_funding_share"
+          }
+        ]
+      }
+    },
+    {
+      "name": "payment_method_summary",
+      "displayName": "Payment Method Summary",
+      "config": {
+        "source": "workspace.quick_commerce_gold.payment_method_summary",
+        "measures": [
+          {
+            "name": "total_offers",
+            "expr": "SUM(total_offers)"
+          },
+          {
+            "name": "total_user_allocations",
+            "expr": "SUM(total_user_allocations)"
+          },
+          {
+            "name": "total_incremental_orders",
+            "expr": "SUM(total_incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "total_redemptions",
+            "expr": "SUM(total_redemptions)"
+          },
+          {
+            "name": "total_partner_funding",
+            "expr": "SUM(total_partner_funding)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_platform_burn",
+            "expr": "SUM(total_platform_burn)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "overall_partner_funded_share",
+            "expr": "AVG(overall_partner_funded_share)"
+          },
+          {
+            "name": "overall_cpio",
+            "expr": "AVG(overall_cpio)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "total_incremental_contribution",
+            "expr": "SUM(total_incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Bank & UPI alliances charter - overall KPIs by payment method",
+        "dimensions": [
+          {
+            "name": "payment_method",
+            "expr": "payment_method"
+          }
+        ]
+      }
+    },
+    {
+      "name": "payment_kpis",
+      "displayName": "Payment Offer KPIs",
+      "config": {
+        "source": "workspace.quick_commerce_gold.payment_kpis",
+        "measures": [
+          {
+            "name": "incremental_orders",
+            "expr": "SUM(incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "offer_redemptions",
+            "expr": "SUM(offer_redemptions)"
+          },
+          {
+            "name": "total_cashback",
+            "expr": "SUM(total_cashback)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_partner_funding",
+            "expr": "SUM(total_partner_funding)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "platform_burn",
+            "expr": "SUM(platform_burn)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "incremental_contribution",
+            "expr": "SUM(incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "partner_funded_share",
+            "expr": "AVG(partner_funded_share)"
+          },
+          {
+            "name": "weighted_cpio",
+            "expr": "SUM(cost_per_incremental_order * incremental_orders) / SUM(incremental_orders)",
+            "comment": "Incremental-order-weighted cost per incremental order",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "redemption_rate",
+            "expr": "AVG(redemption_rate)"
+          },
+          {
+            "name": "conversion_uplift_pp",
+            "expr": "AVG(conversion_uplift_pp)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "Bank & UPI alliances charter - per-offer experiment KPIs",
+        "dimensions": [
+          {
+            "name": "offer_id",
+            "expr": "offer_id"
+          },
+          {
+            "name": "offer_name",
+            "expr": "offer_name"
+          },
+          {
+            "name": "payment_method",
+            "expr": "payment_method"
+          }
+        ]
+      }
+    },
+    {
+      "name": "campaign_decisions",
+      "displayName": "RsX Campaign Decisions",
+      "config": {
+        "source": "workspace.quick_commerce_gold.campaign_decisions",
+        "measures": [
+          {
+            "name": "incremental_orders",
+            "expr": "SUM(incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "brand_funded_share",
+            "expr": "AVG(brand_funded_share)"
+          },
+          {
+            "name": "break_even_funding_share",
+            "expr": "AVG(break_even_funding_share)"
+          },
+          {
+            "name": "funding_headroom_pp",
+            "expr": "AVG(funding_headroom_pp)"
+          },
+          {
+            "name": "cost_per_incremental_order",
+            "expr": "AVG(cost_per_incremental_order)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "incremental_contribution",
+            "expr": "SUM(incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "RsX brand funding charter - per-campaign scale-or-stop decisions",
+        "dimensions": [
+          {
+            "name": "campaign_id",
+            "expr": "campaign_id"
+          },
+          {
+            "name": "product",
+            "expr": "product"
+          },
+          {
+            "name": "brand",
+            "expr": "brand"
+          },
+          {
+            "name": "recommended_action",
+            "expr": "recommended_action"
+          },
+          {
+            "name": "alert_priority",
+            "expr": "alert_priority"
+          },
+          {
+            "name": "contribution_rank",
+            "expr": "contribution_rank"
+          }
+        ]
+      }
+    },
+    {
+      "name": "payment_decisions",
+      "displayName": "Payment Offer Decisions",
+      "config": {
+        "source": "workspace.quick_commerce_gold.payment_decisions",
+        "measures": [
+          {
+            "name": "incremental_orders",
+            "expr": "SUM(incremental_orders)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "partner_funded_share",
+            "expr": "AVG(partner_funded_share)"
+          },
+          {
+            "name": "platform_burn",
+            "expr": "SUM(platform_burn)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "cost_per_incremental_order",
+            "expr": "AVG(cost_per_incremental_order)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "incremental_contribution",
+            "expr": "SUM(incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Bank & UPI alliances charter - per-offer scale-or-stop decisions",
+        "dimensions": [
+          {
+            "name": "offer_id",
+            "expr": "offer_id"
+          },
+          {
+            "name": "offer_name",
+            "expr": "offer_name"
+          },
+          {
+            "name": "payment_method",
+            "expr": "payment_method"
+          },
+          {
+            "name": "recommended_action",
+            "expr": "recommended_action"
+          },
+          {
+            "name": "alert_priority",
+            "expr": "alert_priority"
+          },
+          {
+            "name": "contribution_rank",
+            "expr": "contribution_rank"
+          }
+        ]
+      }
+    },
+    {
+      "name": "business_alerts",
+      "displayName": "Business Alerts",
+      "config": {
+        "source": "workspace.quick_commerce_gold.business_alerts",
+        "measures": [
+          {
+            "name": "cpio",
+            "expr": "AVG(cpio)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "incremental_contribution",
+            "expr": "SUM(incremental_contribution)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "high_priority_issues",
+            "expr": "SUM(CASE WHEN alert_priority = 'HIGH' THEN 1 ELSE 0 END)",
+            "comment": "Count of high-priority alerts"
+          },
+          {
+            "name": "total_alerts",
+            "expr": "COUNT(1)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "Consolidated cross-charter business exception alerts",
+        "dimensions": [
+          {
+            "name": "business_charter",
+            "expr": "business_charter"
+          },
+          {
+            "name": "entity_name",
+            "expr": "entity_name"
+          },
+          {
+            "name": "recommended_action",
+            "expr": "recommended_action"
+          },
+          {
+            "name": "alert_priority",
+            "expr": "alert_priority"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "d1e3a187",
+      "displayName": "RsX Brand Funding",
+      "layout": [
+        {
+          "widget": {
+            "name": "header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "**Quick-Commerce Growth Control Tower · RsX Brand Funding**  \n",
+                    "*Academic project — all figures are simulated.*  \n",
+                    "Brand-funded discount share, cost per incremental order (CPIO) and incremental contribution by product, with cohort conversion and funding-share sensitivity."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 8,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "product_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933e861f8db2a488f7eb1e0688_product",
+                "query": {
+                  "datasetName": "rsx_campaign_kpis",
+                  "fields": [
+                    {
+                      "name": "product",
+                      "expression": "`product`"
+                    },
+                    {
+                      "name": "product_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933f7c1f71b1437eb5b6e9d010_product",
+                "query": {
+                  "datasetName": "rsx_funding_scenarios",
+                  "fields": [
+                    {
+                      "name": "product",
+                      "expression": "`product`"
+                    },
+                    {
+                      "name": "product_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933ec21ab1b54629d45f7328d9_product",
+                "query": {
+                  "datasetName": "rsx_funding_thresholds",
+                  "fields": [
+                    {
+                      "name": "product",
+                      "expression": "`product`"
+                    },
+                    {
+                      "name": "product_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Product"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "product",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933e861f8db2a488f7eb1e0688_product"
+                  },
+                  {
+                    "fieldName": "product",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933f7c1f71b1437eb5b6e9d010_product"
+                  },
+                  {
+                    "fieldName": "product",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933ec21ab1b54629d45f7328d9_product"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_allocations",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_exec_summary",
+                  "fields": [
+                    {
+                      "name": "measure(total_user_allocations)",
+                      "expression": "MEASURE(`total_user_allocations`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "User Allocations"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_user_allocations)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "line_sensitivity",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_funding_scenarios",
+                  "fields": [
+                    {
+                      "name": "scenario_funding_share",
+                      "expression": "`scenario_funding_share`"
+                    },
+                    {
+                      "name": "measure(scenario_incremental_contribution)",
+                      "expression": "MEASURE(`scenario_incremental_contribution`)"
+                    },
+                    {
+                      "name": "measure(break_even_contribution)",
+                      "expression": "MEASURE(`break_even_contribution`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`product` IN ('Juice')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Juice Campaign — Funding Sensitivity & Break-Even Contribution"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#52A870",
+                  "#C0392B"
+                ],
+                "linePatterns": [
+                  "solid",
+                  "dashed"
+                ],
+                "marker": {
+                  "shape": "circle"
+                }
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "scenario_funding_share",
+                  "axis": {
+                    "title": "Brand Funding Share (%)"
+                  },
+                  "displayName": "Brand Funding Share (%)",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "Incremental Contribution (₹)"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "measure(scenario_incremental_contribution)",
+                      "displayName": "Incremental Contribution"
+                    },
+                    {
+                      "fieldName": "measure(break_even_contribution)",
+                      "displayName": "Break-even Contribution"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_inc_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_exec_summary",
+                  "fields": [
+                    {
+                      "name": "measure(total_incremental_orders)",
+                      "expression": "MEASURE(`total_incremental_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Incremental Orders"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_incremental_orders)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_share",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_exec_summary",
+                  "fields": [
+                    {
+                      "name": "measure(overall_brand_funded_share)",
+                      "expression": "MEASURE(`overall_brand_funded_share`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Brand-Funded Share",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(overall_brand_funded_share)",
+                  "rowNumber": 0,
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  },
+                  "formatTemplate": "{{ @formatted }}%"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_cpio",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_exec_summary",
+                  "fields": [
+                    {
+                      "name": "measure(overall_cpio)",
+                      "expression": "MEASURE(`overall_cpio`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Overall CPIO (₹)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(overall_cpio)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_burn",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_exec_summary",
+                  "fields": [
+                    {
+                      "name": "measure(total_platform_burn)",
+                      "expression": "MEASURE(`total_platform_burn`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Platform Burn (₹)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_platform_burn)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_contribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_exec_summary",
+                  "fields": [
+                    {
+                      "name": "measure(total_incremental_contribution)",
+                      "expression": "MEASURE(`total_incremental_contribution`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Incremental Contribution (₹)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_incremental_contribution)",
+                  "rowNumber": 0,
+                  "style": {
+                    "rules": [
+                      {
+                        "condition": {
+                          "operand": {
+                            "type": "data-value",
+                            "value": "0"
+                          },
+                          "operator": ">="
+                        },
+                        "fontWeight": 700,
+                        "foreground": "#2E7D32"
+                      },
+                      {
+                        "condition": {
+                          "operand": {
+                            "type": "data-value",
+                            "value": "0"
+                          },
+                          "operator": "<"
+                        },
+                        "fontWeight": 700,
+                        "foreground": "#C0392B"
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_share",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_campaign_kpis",
+                  "fields": [
+                    {
+                      "name": "product",
+                      "expression": "`product`"
+                    },
+                    {
+                      "name": "measure(weighted_brand_funded_share)",
+                      "expression": "MEASURE(`weighted_brand_funded_share`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`weighted_brand_funded_share`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Brand-Funded Share by Product",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "product",
+                  "axis": {
+                    "title": "Product"
+                  },
+                  "displayName": "Product",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(weighted_brand_funded_share)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(weighted_brand_funded_share)",
+                  "axis": {
+                    "title": "Brand-Funded Share (%)"
+                  },
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "exact"
+                    },
+                    "type": "number-percent"
+                  },
+                  "displayName": "Brand-Funded Share",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "product",
+                  "displayName": "product",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_cpio",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_campaign_kpis",
+                  "fields": [
+                    {
+                      "name": "product",
+                      "expression": "`product`"
+                    },
+                    {
+                      "name": "measure(weighted_cpio)",
+                      "expression": "MEASURE(`weighted_cpio`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "MEASURE(`weighted_cpio`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Cost per Incremental Order by Product",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "product",
+                  "axis": {
+                    "title": "Product"
+                  },
+                  "displayName": "Product",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure",
+                      "measure": {
+                        "fieldName": "measure(weighted_cpio)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(weighted_cpio)",
+                  "axis": {
+                    "title": "Cost per Incremental Order (₹)"
+                  },
+                  "displayName": "Cost per Incremental Order",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "product",
+                  "displayName": "product",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_cohorts",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_cohorts",
+                  "fields": [
+                    {
+                      "name": "experiment_group",
+                      "expression": "`experiment_group`"
+                    },
+                    {
+                      "name": "customer_cohort",
+                      "expression": "`customer_cohort`"
+                    },
+                    {
+                      "name": "measure(conversion_rate)",
+                      "expression": "MEASURE(`conversion_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Customer Cohort Conversion by Experiment Group",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "customer_cohort",
+                  "axis": {
+                    "title": "Customer Cohort"
+                  },
+                  "displayName": "Customer Cohort",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(conversion_rate)",
+                  "axis": {
+                    "title": "Conversion Rate (%)"
+                  },
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "displayName": "Conversion Rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "experiment_group",
+                  "displayName": "experiment_group",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_contribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_campaign_kpis",
+                  "fields": [
+                    {
+                      "name": "product",
+                      "expression": "`product`"
+                    },
+                    {
+                      "name": "measure(incremental_contribution)",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Incremental Contribution by Product",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "product",
+                  "axis": {
+                    "title": "Product"
+                  },
+                  "displayName": "Product",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(incremental_contribution)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(incremental_contribution)",
+                  "axis": {
+                    "title": "Incremental Contribution (₹)"
+                  },
+                  "displayName": "Incremental Contribution",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "product",
+                  "displayName": "product",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "table_thresholds",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rsx_funding_thresholds",
+                  "fields": [
+                    {
+                      "name": "product",
+                      "expression": "`product`"
+                    },
+                    {
+                      "name": "brand",
+                      "expression": "`brand`"
+                    },
+                    {
+                      "name": "measure(incremental_orders)",
+                      "expression": "MEASURE(`incremental_orders`)"
+                    },
+                    {
+                      "name": "measure(contribution_per_order)",
+                      "expression": "MEASURE(`contribution_per_order`)"
+                    },
+                    {
+                      "name": "measure(discount_per_order)",
+                      "expression": "MEASURE(`discount_per_order`)"
+                    },
+                    {
+                      "name": "measure(current_funding_share)",
+                      "expression": "MEASURE(`current_funding_share`)"
+                    },
+                    {
+                      "name": "measure(break_even_funding_share)",
+                      "expression": "MEASURE(`break_even_funding_share`)"
+                    },
+                    {
+                      "name": "measure(incremental_contribution)",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`product`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Campaign Funding Threshold Comparison"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "product",
+                    "displayName": "Product"
+                  },
+                  {
+                    "fieldName": "brand",
+                    "displayName": "Brand"
+                  },
+                  {
+                    "fieldName": "measure(incremental_orders)",
+                    "displayName": "Incremental Orders"
+                  },
+                  {
+                    "fieldName": "measure(contribution_per_order)",
+                    "displayName": "Contribution per Order"
+                  },
+                  {
+                    "fieldName": "measure(discount_per_order)",
+                    "displayName": "Discount per Order"
+                  },
+                  {
+                    "fieldName": "measure(current_funding_share)",
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "displayName": "Current Funding Share",
+                    "formatTemplate": "{{ @formatted }}%"
+                  },
+                  {
+                    "fieldName": "measure(break_even_funding_share)",
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "displayName": "Break-even Funding Share",
+                    "formatTemplate": "{{ @formatted }}%"
+                  },
+                  {
+                    "fieldName": "measure(incremental_contribution)",
+                    "displayName": "Incremental Contribution",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": ">="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#2E7D32"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": "<"
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "partnerships",
+      "displayName": "Strategic Partnerships",
+      "layout": [
+        {
+          "widget": {
+            "name": "header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "**Strategic Partnerships**  \n",
+                    "*Academic project — all figures are simulated.*  \n",
+                    "Partner-led acquisition and dormant-customer reactivation: incremental orders, weighted CPIO and scale-or-stop recommendations by partner."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 8,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "partner_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933f3b19548d50451dd26206af_partner_name",
+                "query": {
+                  "datasetName": "partner_summary",
+                  "fields": [
+                    {
+                      "name": "partner_name",
+                      "expression": "`partner_name`"
+                    },
+                    {
+                      "name": "partner_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933f0016288b959c240e110811_partner_name",
+                "query": {
+                  "datasetName": "partner_kpis",
+                  "fields": [
+                    {
+                      "name": "partner_name",
+                      "expression": "`partner_name`"
+                    },
+                    {
+                      "name": "partner_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Partner"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "partner_name",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933f3b19548d50451dd26206af_partner_name"
+                  },
+                  {
+                    "fieldName": "partner_name",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f204933f0016288b959c240e110811_partner_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_partners",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "partner_exec",
+                  "fields": [
+                    {
+                      "name": "measure(total_partners)",
+                      "expression": "MEASURE(`total_partners`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Partners"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_partners)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_partner_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "partner_summary",
+                  "fields": [
+                    {
+                      "name": "partner_name",
+                      "expression": "`partner_name`"
+                    },
+                    {
+                      "name": "measure(incremental_new_orders)",
+                      "expression": "MEASURE(`incremental_new_orders`)"
+                    },
+                    {
+                      "name": "measure(incremental_reactivation_orders)",
+                      "expression": "MEASURE(`incremental_reactivation_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Incremental New vs Dormant Reactivation Orders by Partner"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#52A870",
+                  "#2375A8"
+                ],
+                "layout": "stack"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "partner_name",
+                  "axis": {
+                    "title": "Partner"
+                  },
+                  "displayName": "Partner",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "Incremental Orders"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "measure(incremental_new_orders)",
+                      "displayName": "Incremental New Orders"
+                    },
+                    {
+                      "fieldName": "measure(incremental_reactivation_orders)",
+                      "displayName": "Dormant Reactivation Orders"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_inc_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "partner_exec",
+                  "fields": [
+                    {
+                      "name": "measure(total_incremental_orders)",
+                      "expression": "MEASURE(`total_incremental_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Incremental Orders"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_incremental_orders)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_new_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "partner_exec",
+                  "fields": [
+                    {
+                      "name": "measure(incremental_new_orders)",
+                      "expression": "MEASURE(`incremental_new_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Incremental New Orders"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(incremental_new_orders)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_reactivation_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "partner_exec",
+                  "fields": [
+                    {
+                      "name": "measure(incremental_reactivation_orders)",
+                      "expression": "MEASURE(`incremental_reactivation_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Incremental Reactivation Orders"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(incremental_reactivation_orders)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_cpio",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "partner_exec",
+                  "fields": [
+                    {
+                      "name": "measure(overall_cpio)",
+                      "expression": "MEASURE(`overall_cpio`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Overall CPIO (₹)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(overall_cpio)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_cpio",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "partner_kpis",
+                  "fields": [
+                    {
+                      "name": "partner_name",
+                      "expression": "`partner_name`"
+                    },
+                    {
+                      "name": "measure(weighted_cpio)",
+                      "expression": "MEASURE(`weighted_cpio`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "MEASURE(`weighted_cpio`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Cost per Incremental Order by Partner",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "partner_name",
+                  "axis": {
+                    "title": "Partner"
+                  },
+                  "displayName": "Partner",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure",
+                      "measure": {
+                        "fieldName": "measure(weighted_cpio)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(weighted_cpio)",
+                  "axis": {
+                    "title": "Cost per Incremental Order (₹)"
+                  },
+                  "displayName": "Cost per Incremental Order",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "partner_name",
+                  "displayName": "partner_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "table_partners",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "partner_summary",
+                  "fields": [
+                    {
+                      "name": "partner_name",
+                      "expression": "`partner_name`"
+                    },
+                    {
+                      "name": "partner_channel",
+                      "expression": "`partner_channel`"
+                    },
+                    {
+                      "name": "measure(total_user_allocations)",
+                      "expression": "MEASURE(`total_user_allocations`)"
+                    },
+                    {
+                      "name": "measure(total_incremental_orders)",
+                      "expression": "MEASURE(`total_incremental_orders`)"
+                    },
+                    {
+                      "name": "measure(incremental_new_orders)",
+                      "expression": "MEASURE(`incremental_new_orders`)"
+                    },
+                    {
+                      "name": "measure(incremental_reactivation_orders)",
+                      "expression": "MEASURE(`incremental_reactivation_orders`)"
+                    },
+                    {
+                      "name": "measure(total_partner_cost)",
+                      "expression": "MEASURE(`total_partner_cost`)"
+                    },
+                    {
+                      "name": "measure(overall_cpio)",
+                      "expression": "MEASURE(`overall_cpio`)"
+                    },
+                    {
+                      "name": "efficiency_rank",
+                      "expression": "`efficiency_rank`"
+                    },
+                    {
+                      "name": "recommended_action",
+                      "expression": "`recommended_action`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`efficiency_rank`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Partner Performance & Recommended Action"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "partner_name",
+                    "displayName": "Partner"
+                  },
+                  {
+                    "fieldName": "partner_channel",
+                    "displayName": "Channel"
+                  },
+                  {
+                    "fieldName": "measure(total_user_allocations)",
+                    "displayName": "User Allocations"
+                  },
+                  {
+                    "fieldName": "measure(total_incremental_orders)",
+                    "displayName": "Incremental Orders"
+                  },
+                  {
+                    "fieldName": "measure(incremental_new_orders)",
+                    "displayName": "Incremental New Orders"
+                  },
+                  {
+                    "fieldName": "measure(incremental_reactivation_orders)",
+                    "displayName": "Reactivation Orders"
+                  },
+                  {
+                    "fieldName": "measure(total_partner_cost)",
+                    "displayName": "Total Partner Cost"
+                  },
+                  {
+                    "fieldName": "measure(overall_cpio)",
+                    "displayName": "Overall CPIO"
+                  },
+                  {
+                    "fieldName": "efficiency_rank",
+                    "displayName": "Efficiency Rank"
+                  },
+                  {
+                    "fieldName": "recommended_action",
+                    "displayName": "Recommended Action",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Prioritize scaling"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#2E7D32"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Pause and renegotiate"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 8
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "payments",
+      "displayName": "Bank & UPI Alliances",
+      "layout": [
+        {
+          "widget": {
+            "name": "method_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f20493508d14baa913cc6cefb41c93_payment_method",
+                "query": {
+                  "datasetName": "payment_kpis",
+                  "fields": [
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    },
+                    {
+                      "name": "payment_method_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f20493502712deb2040775b0ebcf23_payment_method",
+                "query": {
+                  "datasetName": "payment_method_summary",
+                  "fields": [
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    },
+                    {
+                      "name": "payment_method_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f2049351141c389d8106f394b2068f_payment_method",
+                "query": {
+                  "datasetName": "payment_decisions",
+                  "fields": [
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    },
+                    {
+                      "name": "payment_method_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Payment Method"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "payment_method",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f20493508d14baa913cc6cefb41c93_payment_method"
+                  },
+                  {
+                    "fieldName": "payment_method",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f20493502712deb2040775b0ebcf23_payment_method"
+                  },
+                  {
+                    "fieldName": "payment_method",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f2049351141c389d8106f394b2068f_payment_method"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_inc_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payment_method_summary",
+                  "fields": [
+                    {
+                      "name": "measure(total_incremental_orders)",
+                      "expression": "MEASURE(`total_incremental_orders`)"
+                    },
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "facet": {
+                "type": "wrap",
+                "fieldName": "payment_method",
+                "scale": {
+                  "sort": {
+                    "by": "natural-order"
+                  },
+                  "type": "categorical"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Incremental Orders by Payment Method"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_incremental_orders)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_burn",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payment_method_summary",
+                  "fields": [
+                    {
+                      "name": "measure(total_platform_burn)",
+                      "expression": "MEASURE(`total_platform_burn`)"
+                    },
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "facet": {
+                "type": "wrap",
+                "fieldName": "payment_method",
+                "scale": {
+                  "sort": {
+                    "by": "natural-order"
+                  },
+                  "type": "categorical"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Platform Burn by Payment Method"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_platform_burn)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "INR",
+                    "type": "number-currency"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "**Bank & UPI Alliances**  \n",
+                    "*Academic project — all figures are simulated.*  \n",
+                    "Payment-partner cashback offers: incremental orders, platform burn and contribution by payment method and offer."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 8,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_cpio",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payment_method_summary",
+                  "fields": [
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    },
+                    {
+                      "name": "measure(overall_cpio)",
+                      "expression": "MEASURE(`overall_cpio`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "CPIO by Payment Method — UPI vs Bank Card",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "payment_method",
+                  "axis": {
+                    "title": "Payment Method"
+                  },
+                  "displayName": "Payment Method",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(overall_cpio)",
+                  "axis": {
+                    "title": "Overall CPIO (₹)"
+                  },
+                  "displayName": "Overall CPIO",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "payment_method",
+                  "displayName": "payment_method",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_funding_share",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payment_decisions",
+                  "fields": [
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    },
+                    {
+                      "name": "offer_name",
+                      "expression": "`offer_name`"
+                    },
+                    {
+                      "name": "measure(partner_funded_share)",
+                      "expression": "MEASURE(`partner_funded_share`)"
+                    }
+                  ],
+                  "cubeGroupingSets": {
+                    "sets": [
+                      {
+                        "fieldNames": [
+                          "payment_method"
+                        ]
+                      },
+                      {
+                        "fieldNames": [
+                          "offer_name"
+                        ]
+                      }
+                    ]
+                  },
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`partner_funded_share`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Partner Funding Share by Payment Offer",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "offer_name",
+                  "axis": {
+                    "title": "Payment Offer"
+                  },
+                  "displayName": "Payment Offer",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(partner_funded_share)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(partner_funded_share)",
+                  "axis": {
+                    "title": "Partner-Funded Share (%)"
+                  },
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "displayName": "Partner-Funded Share",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "payment_method",
+                  "displayName": "payment_method",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_contribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payment_kpis",
+                  "fields": [
+                    {
+                      "name": "offer_name",
+                      "expression": "`offer_name`"
+                    },
+                    {
+                      "name": "measure(incremental_contribution)",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Incremental Contribution by Payment Offer",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "offer_name",
+                  "axis": {
+                    "title": "Payment Offer"
+                  },
+                  "displayName": "Payment Offer",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(incremental_contribution)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(incremental_contribution)",
+                  "axis": {
+                    "title": "Incremental Contribution (₹)"
+                  },
+                  "displayName": "Incremental Contribution",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "offer_name",
+                  "displayName": "offer_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "table_decisions",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payment_decisions",
+                  "fields": [
+                    {
+                      "name": "offer_name",
+                      "expression": "`offer_name`"
+                    },
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    },
+                    {
+                      "name": "measure(incremental_orders)",
+                      "expression": "MEASURE(`incremental_orders`)"
+                    },
+                    {
+                      "name": "measure(partner_funded_share)",
+                      "expression": "MEASURE(`partner_funded_share`)"
+                    },
+                    {
+                      "name": "measure(platform_burn)",
+                      "expression": "MEASURE(`platform_burn`)"
+                    },
+                    {
+                      "name": "measure(cost_per_incremental_order)",
+                      "expression": "MEASURE(`cost_per_incremental_order`)"
+                    },
+                    {
+                      "name": "measure(incremental_contribution)",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    },
+                    {
+                      "name": "contribution_rank",
+                      "expression": "`contribution_rank`"
+                    },
+                    {
+                      "name": "recommended_action",
+                      "expression": "`recommended_action`"
+                    },
+                    {
+                      "name": "alert_priority",
+                      "expression": "`alert_priority`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`contribution_rank`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Payment Offer Scale-or-Stop Recommendations"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "offer_name",
+                    "displayName": "Offer"
+                  },
+                  {
+                    "fieldName": "payment_method",
+                    "displayName": "Payment Method"
+                  },
+                  {
+                    "fieldName": "measure(incremental_orders)",
+                    "displayName": "Incremental Orders"
+                  },
+                  {
+                    "fieldName": "measure(partner_funded_share)",
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "displayName": "Partner-Funded Share",
+                    "formatTemplate": "{{ @formatted }}%"
+                  },
+                  {
+                    "fieldName": "measure(platform_burn)",
+                    "displayName": "Platform Burn"
+                  },
+                  {
+                    "fieldName": "measure(cost_per_incremental_order)",
+                    "displayName": "CPIO"
+                  },
+                  {
+                    "fieldName": "measure(incremental_contribution)",
+                    "displayName": "Incremental Contribution",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": ">="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#2E7D32"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": "<"
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "contribution_rank",
+                    "displayName": "Rank"
+                  },
+                  {
+                    "fieldName": "recommended_action",
+                    "displayName": "Recommended Action",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Prioritize scaling"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#2E7D32"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Pause and renegotiate"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "alert_priority",
+                    "displayName": "Priority",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "HIGH"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 700,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 7
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_contribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payment_method_summary",
+                  "fields": [
+                    {
+                      "name": "measure(total_incremental_contribution)",
+                      "expression": "MEASURE(`total_incremental_contribution`)"
+                    },
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "facet": {
+                "type": "wrap",
+                "fieldName": "payment_method",
+                "scale": {
+                  "sort": {
+                    "by": "natural-order"
+                  },
+                  "type": "categorical"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Incremental Contribution by Payment Method",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_incremental_contribution)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "INR",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "style": {
+                    "rules": [
+                      {
+                        "condition": {
+                          "operand": {
+                            "type": "data-value",
+                            "value": "0"
+                          },
+                          "operator": ">="
+                        },
+                        "fontWeight": 700,
+                        "foreground": "#2E7D32"
+                      },
+                      {
+                        "condition": {
+                          "operand": {
+                            "type": "data-value",
+                            "value": "0"
+                          },
+                          "operator": "<"
+                        },
+                        "fontWeight": 700,
+                        "foreground": "#C0392B"
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "alerts",
+      "displayName": "Business Alerts",
+      "layout": [
+        {
+          "widget": {
+            "name": "priority_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f2049351551ca98ec70c91737b9575_alert_priority",
+                "query": {
+                  "datasetName": "business_alerts",
+                  "fields": [
+                    {
+                      "name": "alert_priority",
+                      "expression": "`alert_priority`"
+                    },
+                    {
+                      "name": "alert_priority_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f2049350d213c0ab0be3d6c2b46569_alert_priority",
+                "query": {
+                  "datasetName": "campaign_decisions",
+                  "fields": [
+                    {
+                      "name": "alert_priority",
+                      "expression": "`alert_priority`"
+                    },
+                    {
+                      "name": "alert_priority_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Alert Priority"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "alert_priority",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f2049351551ca98ec70c91737b9575_alert_priority"
+                  },
+                  {
+                    "fieldName": "alert_priority",
+                    "queryName": "dashboards/01f2049297691fffa7e92fe0621cd7ce/datasets/01f2049350d213c0ab0be3d6c2b46569_alert_priority"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "**Business Alerts**  \n",
+                    "*Academic project — all figures are simulated.*  \n",
+                    "Consolidated cross-charter exception report with recommended actions. The three business charters are kept analytically separate — overlapping experimental populations are never aggregated."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 8,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "table_alerts",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "business_alerts",
+                  "fields": [
+                    {
+                      "name": "business_charter",
+                      "expression": "`business_charter`"
+                    },
+                    {
+                      "name": "entity_name",
+                      "expression": "`entity_name`"
+                    },
+                    {
+                      "name": "measure(cpio)",
+                      "expression": "MEASURE(`cpio`)"
+                    },
+                    {
+                      "name": "measure(incremental_contribution)",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    },
+                    {
+                      "name": "recommended_action",
+                      "expression": "`recommended_action`"
+                    },
+                    {
+                      "name": "alert_priority",
+                      "expression": "`alert_priority`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`business_charter`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Consolidated Business Exception Report"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "business_charter",
+                    "displayName": "Business Charter"
+                  },
+                  {
+                    "fieldName": "entity_name",
+                    "displayName": "Entity"
+                  },
+                  {
+                    "fieldName": "measure(cpio)",
+                    "displayName": "CPIO"
+                  },
+                  {
+                    "fieldName": "measure(incremental_contribution)",
+                    "displayName": "Incremental Contribution",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": ">="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#2E7D32"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": "<"
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "recommended_action",
+                    "displayName": "Recommended Action",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Pause and renegotiate funding"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Pause and renegotiate"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "alert_priority",
+                    "displayName": "Priority",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "HIGH"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 700,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "table_campaign_decisions",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "campaign_decisions",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "product",
+                      "expression": "`product`"
+                    },
+                    {
+                      "name": "brand",
+                      "expression": "`brand`"
+                    },
+                    {
+                      "name": "measure(incremental_orders)",
+                      "expression": "MEASURE(`incremental_orders`)"
+                    },
+                    {
+                      "name": "measure(brand_funded_share)",
+                      "expression": "MEASURE(`brand_funded_share`)"
+                    },
+                    {
+                      "name": "measure(break_even_funding_share)",
+                      "expression": "MEASURE(`break_even_funding_share`)"
+                    },
+                    {
+                      "name": "measure(funding_headroom_pp)",
+                      "expression": "MEASURE(`funding_headroom_pp`)"
+                    },
+                    {
+                      "name": "measure(cost_per_incremental_order)",
+                      "expression": "MEASURE(`cost_per_incremental_order`)"
+                    },
+                    {
+                      "name": "measure(incremental_contribution)",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    },
+                    {
+                      "name": "recommended_action",
+                      "expression": "`recommended_action`"
+                    },
+                    {
+                      "name": "alert_priority",
+                      "expression": "`alert_priority`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`incremental_contribution`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "RsX Campaign Funding Decisions (Detail)"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "campaign_id",
+                    "displayName": "Campaign"
+                  },
+                  {
+                    "fieldName": "product",
+                    "displayName": "Product"
+                  },
+                  {
+                    "fieldName": "brand",
+                    "displayName": "Brand"
+                  },
+                  {
+                    "fieldName": "measure(incremental_orders)",
+                    "displayName": "Incremental Orders"
+                  },
+                  {
+                    "fieldName": "measure(brand_funded_share)",
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "displayName": "Brand-Funded Share",
+                    "formatTemplate": "{{ @formatted }}%"
+                  },
+                  {
+                    "fieldName": "measure(break_even_funding_share)",
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    },
+                    "displayName": "Break-even Funding Share",
+                    "formatTemplate": "{{ @formatted }}%"
+                  },
+                  {
+                    "fieldName": "measure(funding_headroom_pp)",
+                    "displayName": "Funding Headroom (pp)",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": ">="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#2E7D32"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": "<"
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "measure(cost_per_incremental_order)",
+                    "displayName": "CPIO"
+                  },
+                  {
+                    "fieldName": "measure(incremental_contribution)",
+                    "displayName": "Incremental Contribution",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": ">="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#2E7D32"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "0"
+                            },
+                            "operator": "<"
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "recommended_action",
+                    "displayName": "Recommended Action",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Prioritize scaling"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#2E7D32"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Pause and renegotiate funding"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Pause and renegotiate"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 600,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  },
+                  {
+                    "fieldName": "alert_priority",
+                    "displayName": "Priority",
+                    "style": {
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "HIGH"
+                            },
+                            "operator": "="
+                          },
+                          "fontWeight": 700,
+                          "foreground": "#C0392B"
+                        }
+                      ],
+                      "type": "basic"
+                    }
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column-reversed",
+                    "field": {
+                      "index": 8
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_high_priority",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "business_alerts",
+                  "fields": [
+                    {
+                      "name": "measure(high_priority_issues)",
+                      "expression": "MEASURE(`high_priority_issues`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "contentAlignment": "center",
+                "title": "Total High-Priority Issues"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(high_priority_issues)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "style": {
+                    "rules": [
+                      {
+                        "condition": {
+                          "operand": {
+                            "type": "data-value",
+                            "value": "0"
+                          },
+                          "operator": ">"
+                        },
+                        "fontWeight": 700,
+                        "foreground": "#C0392B"
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#EBEBEB",
+        "dark": "#14181C"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FCFCFD",
+        "dark": "#1F2529"
+      },
+      "widgetBorderColor": {
+        "light": "#FCFCFD",
+        "dark": "#1F2529"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#4CAF7D"
+      },
+      "visualizationColors": [
+        "#15AFDD",
+        "#2375A8",
+        "#52A870",
+        "#C85070",
+        "#C89930"
+      ],
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED",
+      "widgetCornerRadius": 8,
+      "widgetShadow": 5,
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Inter",
+          "fontSize": 13
+        },
+        "widgetTitle": {
+          "fontFamily": "Inter",
+          "fontWeight": 600
+        }
+      }
+    },
+    "applyModeEnabled": false
+  }
+}

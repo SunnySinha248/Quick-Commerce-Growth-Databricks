@@ -1,0 +1,10 @@
+customer_cohort,experiment_group,total_users,total_orders,conversion_rate
+Active,Control,2000,340,17.00
+Active,Generic,2000,420,21.00
+Active,Personalized,2000,495,24.75
+Dormant,Control,2000,80,4.00
+Dormant,Generic,2000,133,6.65
+Dormant,Personalized,2000,220,11.00
+New,Control,2000,165,8.25
+New,Generic,2000,235,11.75
+New,Personalized,2000,295,14.75

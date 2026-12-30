@@ -1,0 +1,5 @@
+campaign_id,sku_id,discount_per_order,brand_funding,platform_funding
+C01,P01,15,12,3
+C02,P02,20,14,6
+C03,P03,40,30,10
+C04,P04,20,5,15

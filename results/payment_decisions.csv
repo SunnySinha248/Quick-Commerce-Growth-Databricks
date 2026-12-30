@@ -1,0 +1,5 @@
+offer_name,incremental_orders,cost_per_incremental_order,incremental_contribution,recommended_action,alert_priority
+UPI Offer A,60.000000000000,4.00,1560.00,Prioritize scaling,LOW
+UPI Offer B,45.000000000000,11.11,850.00,Scale selectively and monitor,MEDIUM
+Bank Offer A,30.000000000000,45.00,-450.00,Pause and renegotiate,HIGH
+Bank Offer B,5.000000000000,360.00,-1650.00,Pause and renegotiate,HIGH

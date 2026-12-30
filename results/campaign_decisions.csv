@@ -1,0 +1,5 @@
+product,cost_per_incremental_order,incremental_contribution,contribution_rank,recommended_action,alert_priority
+Shampoo,20.00,2875.00,1,Optimize and monitor,MEDIUM
+Biscuits,12.41,2550.00,2,Scale selectively,LOW
+Milk,7.04,2335.00,3,Prioritize scaling,LOW
+Juice,75.00,-1645.00,4,Pause and renegotiate funding,HIGH

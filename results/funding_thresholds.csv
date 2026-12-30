@@ -1,0 +1,5 @@
+product,brand,personalized_orders,incremental_orders,contribution_per_order,discount_per_order,current_funding_share,break_even_funding_share,incremental_contribution
+Milk,Brand A,305,130.000000,25,15,80.00,28.96,2335.00
+Shampoo,Brand C,230,115.000000,45,40,75.00,43.75,2875.00
+Biscuits,Brand B,300,145.000000,30,20,70.00,27.50,2550.00
+Juice,Brand D,175,35.000000,28,20,25.00,72.00,-1645.00

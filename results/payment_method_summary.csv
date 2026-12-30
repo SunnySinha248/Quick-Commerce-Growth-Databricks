@@ -1,0 +1,3 @@
+payment_method,total_offers,total_user_allocations,total_incremental_orders,total_redemptions,total_partner_funding,total_platform_burn,overall_partner_funded_share,overall_cpio,total_incremental_contribution
+UPI,2,4000,105.000000000000,220,2460,740,76.88,7.05,2410.00
+Bank Card,2,4000,35.000000000000,150,1950,3150,38.24,90.00,-2100.00

@@ -1,0 +1,4 @@
+customer_cohort,control_conversion,personalized_conversion,uplift_percentage_points,relative_conversion_uplift,incremental_orders
+Dormant,4.00,11.00,7.00,175.00,140.00
+New,8.25,14.75,6.50,78.79,130.00
+Active,17.00,24.75,7.75,45.59,155.00

@@ -1,0 +1,7 @@
+partner_name,partner_channel,customer_cohort,incremental_orders,total_partner_cost,cost_per_incremental_order
+Partner A,UPI Referral,Dormant,60.000000000000,700,11.67
+Partner A,UPI Referral,New,60.000000000000,1000,16.67
+Partner B,Rewards Platform,Dormant,35.000000000000,850,24.29
+Partner B,Rewards Platform,New,40.000000000000,1360,34.00
+Partner C,Non-UPI Affiliate,Dormant,5.000000000000,650,130.00
+Partner C,Non-UPI Affiliate,New,15.000000000000,1350,90.00
