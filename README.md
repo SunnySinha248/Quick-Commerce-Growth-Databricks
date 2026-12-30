@@ -5,7 +5,20 @@
 An end-to-end growth strategy analytics prototype for a quick-commerce business, inspired by retail growth charters. The project combines Databricks SQL, PySpark, Delta Lake, experimental incrementality, unit economics, funding sensitivity, partnership efficiency, and a native four-page executive dashboard.
 
 > All datasets, brands, partners, offers, and business outcomes are simulated. This is not a Swiggy Instamart engagement or evidence of real business impact. The three experiment populations are separate and may overlap; allocation counts are not verified unique customers.
+## Interactive Dashboard & Visual Reports
 
+Built and published using Databricks AI/BI Dashboards
+with Genie-assisted development.
+
+| Dashboard | PDF Report |
+|---|---|
+| RsX Brand Funding | [View Dashboard](dashboard/01_RsX_Brand_Funding.pdf) |
+| Strategic Partnerships | [View Dashboard](dashboard/02_Strategic_Partnerships.pdf) |
+| Bank & UPI Alliances | [View Dashboard](dashboard/03_Bank_UPI_Alliances.pdf) |
+| Business Alerts | [View Dashboard](dashboard/04_Business_Alerts.pdf) |
+
+All figures and business outcomes are simulated for
+academic and portfolio purposes.
 ## Executive findings
 
 | Growth charter | Experimental scope | Key result |
